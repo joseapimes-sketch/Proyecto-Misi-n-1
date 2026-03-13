@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextJob | Conecta con tu futuro profesional</title>
+    <meta name="description" content="Plataforma moderna para conectar reclutadores con los mejores talentos. Encuentra tu próximo trabajo en NextJob.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-inter">
+    <header id="main-header" class="fixed top-0 w-full z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md">
+        <nav class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" id="nav-logo">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <span class="text-2xl font-bold italic">N</span>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight">Next<span class="text-blue-500">Job</span></h1>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#" class="hover:text-blue-500 transition-colors" data-link="home">Inicio</a>
+                <a href="#" class="hover:text-blue-500 transition-colors" data-link="jobs">Vacantes</a>
+                <a href="#" class="hover:text-blue-500 transition-colors" id="nav-dashboard" style="display: none;">Dashboard</a>
+            </div>
+
+            <div class="flex items-center gap-4" id="auth-buttons">
+                <button class="px-5 py-2 text-sm font-medium hover:text-blue-500 transition-colors" data-link="login">Login</button>
+                <button class="px-5 py-2.5 text-sm font-medium bg-blue-600 hover:bg-blue-700 rounded-full transition-all shadow-lg shadow-blue-900/20" data-link="register">Registro</button>
+            </div>
+
+            <div class="flex items-center gap-4" id="user-profile" style="display: none;">
+                <span id="user-name" class="text-sm font-medium hidden sm:inline"></span>
+                <button id="logout-btn" class="p-2 hover:bg-slate-800 rounded-lg transition-colors text-slate-400 hover:text-red-400" title="Cerrar sesión">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="app-root" class="pt-20">
+        <!-- Content will be injected here by router -->
+        <div id="loader" class="flex items-center justify-center min-h-[60vh]">
+            <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 border-t border-slate-800 py-12 mt-20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+                            <span class="text-lg font-bold italic text-white">N</span>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight">Next<span class="text-blue-500">Job</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Conectando el talento del futuro con las empresas líderes. 
+                        La plataforma definitiva para tu crecimiento profesional.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Plataforma</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Ver Vacantes</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Para Reclutadores</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Recomendaciones AI</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Contacto</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li>soporte@nextjob.com</li>
+                        <li>+57 (123) 456-7890</li>
+                        <li>Bogotá, Colombia</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+                <p>&copy; 2024 NextJob. Desarrollado con ❤️ para Talento Tech.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="toast-container" class="fixed bottom-8 right-8 z-[100] flex flex-col gap-3"></div>
+
+    <!-- App Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
